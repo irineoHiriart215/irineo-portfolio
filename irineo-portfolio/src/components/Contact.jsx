@@ -38,7 +38,7 @@ export default function Contact() {
               className="group p-3.5 border border-zinc-800/50 rounded-xl hover:border-zinc-700 hover:bg-zinc-900/50 backdrop-blur-sm transition-all duration-300"
               aria-label="GitHub"
             >
-              <Mail className="w-5 h-5 text-zinc-400 group-hover:text-zinc-200 transition-colors" />
+              GitHub
             </a>
             <a 
               href="https://linkedin.com/in/irineo-hiriart-0274161b0" 
@@ -47,7 +47,7 @@ export default function Contact() {
               className="group p-3.5 border border-zinc-800/50 rounded-xl hover:border-zinc-700 hover:bg-zinc-900/50 backdrop-blur-sm transition-all duration-300"
               aria-label="LinkedIn"
             >
-              <MapPin className="w-5 h-5 text-zinc-400 group-hover:text-zinc-200 transition-colors" />
+              LinkedIn
             </a>
           </div>
           
