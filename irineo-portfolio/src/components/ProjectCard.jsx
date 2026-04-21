@@ -28,8 +28,8 @@ export default function ProjectCard({ project, index }) {
           </div>
           
           <div className="mb-4 flex-1">
-            <p className="text-zinc-500 text-xs font-medium mb-2">{project.year} · {project.type}</p>
-            <h3 className="text-xl font-light leading-tight group-hover:font-normal transition-all duration-300">
+            <p className="text-zinc-600 text-xs font-medium mb-2">{project.year} · {project.type}</p>
+            <h3 className="text-3xl font-light text-zinc-100 leading-tight group-hover:font-normal transition-all duration-300">
               {project.title}
             </h3>
             <p className="text-zinc-400 text-sm leading-relaxed mt-4">

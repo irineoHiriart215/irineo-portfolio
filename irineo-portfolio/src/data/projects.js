@@ -2,7 +2,7 @@ export const projects = [
   {
     id: "incident-requirements-manager",
     title: "Requirement & Incident Management System",
-    type: "System Design & Full-Stack Development",
+    type: "System Design - Full-Stack Development",
     year: "2024",
     status: "Completed",
     description: "A centralized management system designed to track technical requirements and system incidents. Built with a focus on traceability and operational transparency for engineering teams.",
@@ -56,7 +56,7 @@ export const projects = [
   {
     id: "measured-parking-app",
     title: "Measured Parking App",
-    type: "Full-Stack Development (Cross-Platform Mobile)",
+    type: "Mobile Applications Development",
     year: "2025",
     status: "Completed",
     description: "An independent dual-interface information system for urban parking management. Engineered for a high-performance mobile experience, real-time data synchronization and administrative zone management, featuring a redirection bridge to official municipal payment platforms.",

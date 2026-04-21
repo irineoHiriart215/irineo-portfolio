@@ -21,7 +21,7 @@ export default function Hero(){
         </h1>
 
         <p className="text-zinc-400 text-lg md:text-xl max-w-2xl leading-8 mb-12 font-light">
-          Student focused on developing and implementing efficient logic where every line of code serves a purpose. By applying a performance-first mindset, I ensure that the software I build is not just functional, but inherently scalable and maintainable. I am currently seeking to solve real-world enterprise challenges by combining my background in software quality with a commitment to refining logic through shared intelligence.
+          Systems Engineering student focused on building reliable, efficient software. I work on backend systems, data-driven applications, and infrastructure where performance, clarity, and maintainability matter.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start sm:items-center">

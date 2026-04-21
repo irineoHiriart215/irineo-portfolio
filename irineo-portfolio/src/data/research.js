@@ -2,15 +2,12 @@ export const researchWorks = [
   {
     id: "google-borg-simulation",
     title: "Orchestration & Resource Management: Google Cluster Analysis",
-    type: "Technical Research // SIM-01", // We combine Type and RefID here
+    type: "Technical Research", // We combine Type and RefID here
     year: "2025",
     status: "Completed",
-    // We map 'abstract' to 'description' for the header
-    description: "A quantitative simulation and architectural analysis using Google's public cluster datasets (Borg). The study focuses on evaluating task scheduling efficiency, priority-preemption behaviors, and resource utilization in hyperscale data centers.",
-    // We rename 'methodologies' to 'tags' for the sidebar
+    description: "A quantitative simulation and architectural analysis using Google's public cluster datasets. The study focuses on evaluating task scheduling efficiency, priority-preemption behaviors, and resource utilization in hyperscale data centers.",
     tags: ["Discrete Event Simulation", "BigQuery", "SQL", "Data Modeling", "Cluster Orchestration"],
     color: "bg-blue-600/15",
-    // Ensure you have at least 4 images for the 'User Flow' section and 1 per feature
     images: [],
     githubUrl: "", 
     liveUrl: "",
@@ -35,7 +32,7 @@ export const researchWorks = [
   {
     id: "db-performance-benchmark",
     title: "Performance Benchmark: Row vs. Columnar Storage",
-    type: "Technical Research / Database Engineering",
+    type: "Database Admin.",
     year: "2025",
     status: "Completed",
     description: "A quantitative research paper comparing PostgreSQL and DuckDB architectures for OLAP workloads, focusing on query latency and storage efficiency.",
@@ -69,7 +66,7 @@ export const researchWorks = [
 {
     id: "cybersecurity-numerical-analysis",
     title: "Cybersecurity Trends: Numerical Growth Modeling",
-    type: "Technical Research / Numerical Analysis",
+    type: "Numerical Analysis",
     year: "2024",
     status: "Completed",
     description: "Predictive modeling of global cyberattack economic impacts using least squares regression to forecast infrastructure and security talent demand.",
