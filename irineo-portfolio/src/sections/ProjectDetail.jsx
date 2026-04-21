@@ -7,8 +7,8 @@ import { useState, useEffect } from 'react';
 const FADE_IN = {
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: false},
-  transition: { duration: 0.5 }
+  viewport: { once: false },
+  transition: { duration: 0.6, ease: "easeOut" }
 };
 
 export default function ProjectDetail() {
@@ -32,8 +32,13 @@ export default function ProjectDetail() {
   }, [zoomedImage]);
 
   if (!project) return (
-  <div className="min-h-screen flex items-center justify-center text-white">
-    Project not found. <Link to="/" className="ml-2 text-accent">Go back</Link>
+    <div className="min-h-screen flex items-center justify-center text-white px-6">
+      <div className="text-center">
+        <h1 className="text-2xl font-light mb-4">Project not found</h1>
+        <Link to="/" className="text-zinc-400 hover:text-white text-sm font-medium underline underline-offset-4 transition-colors">
+          ← Back to Portfolio
+        </Link>
+      </div>
     </div>
   );
 
@@ -43,132 +48,150 @@ export default function ProjectDetail() {
     <motion.div 
       initial={{ opacity: 0 }} 
       animate={{ opacity: 1 }} 
-      className="max-w-6xl mx-auto px-6 py-12"
+      className="max-w-6xl mx-auto px-6 md:px-8 py-20"
     >
-      <Link to="/" className="text-zinc-500 hover:text-white transition-colors text-sm mb-12 inline-block">
-        ← Back to Portfolio
+      <Link 
+        to="/" 
+        className="inline-flex items-center gap-2 text-zinc-400 hover:text-zinc-200 text-sm font-medium mb-16 group transition-all duration-300 hover:gap-3"
+      >
+        <span className="w-4 h-4 border-t border-l border-zinc-400 rotate-[-45deg] group-hover:translate-x-1 transition-transform" />
+        Back to Portfolio
       </Link>
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-16">
-        <div className='lg:col-span-3'>
-                <motion.h1 {...FADE_IN} className="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
-                  {project.title}
-                </motion.h1>
-                <motion.div {...FADE_IN} className="prose prose-zinc invert max-w-none mb-16">
-                  <p className="text-zinc-400 text-lg leading-relaxed mb-6">
-                    {project.fullDescription || project.description}
-                  </p>
-                </motion.div>
-                {hasGallery && (
-                  <motion.section {...FADE_IN} className="mb-20">
-                    <h3 className="text-2xl text-white font-bold mb-8">Technical Documentation</h3>
-                    <p className="text-zinc-500 text-sm mb-10 max-w-2xl">
-                      {project.userFlowDesc}
-                    </p>
-                    
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {project.images.slice(0, 4).map((img, i) => (
-                      <motion.img 
-                        key={i}
-                        {...FADE_IN}
-                        transition={{ ...FADE_IN.transition, delay: i * 0.1 }}
-                        src={img} 
-                        alt={`Step ${i}`} 
-                        className="rounded-xl border border-zinc-800 bg-zinc-900" 
-                      />
-                    ))}
-                    </div>
-                  </motion.section>
-                )}
 
-                {project.contributions && project.contributions.length > 0 && (
-                  <motion.section {...FADE_IN} className="mb-20 p-8 border border-zinc-900 bg-card rounded-2xl">
-                    <h3 className="text-2xl text-white font-bold mb-10">Key Technical Contributions</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 text-zinc-400 text-sm leading-relaxed">
-                      {project.contributions.map((contribution, i) => (
-                        <div key={i} className="flex gap-4">
-                          <div className="text-accent text-lg font-bold pt-1">0{i+1}.</div>
-                          <p>{contribution}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </motion.section>
-                )}
+      <div className="grid grid-cols-1 xl:grid-cols-4 gap-16 xl:gap-24">
+        <div className="xl:col-span-3">
+          <motion.h1 {...FADE_IN} className="text-4xl md:text-6xl font-light text-white mb-8 leading-tight tracking-tight">
+            {project.title}
+          </motion.h1>
+          
+          <motion.div {...FADE_IN} className="mb-20">
+            <p className="text-zinc-400 text-lg md:text-xl leading-8 max-w-3xl">
+              {project.fullDescription || project.description}
+            </p>
+          </motion.div>
 
-                {project.features && project.features.length > 0 && (
-                  <motion.section {...FADE_IN}>
-                    <h3 className="text-2xl text-white font-bold mb-12">Features Breakdown</h3>
-                    <div className="space-y-24">
-                      {project.features?.map((feature, index) => {
-                        const isEven = index % 2 === 0;
-                        const featureImage = project.images && project.images[index + 4];
-                        return (
-                          <div key={index} className={`grid gap-12 items-center ${featureImage ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1'}`}>
-                          {featureImage && (
-                              <div className={`md:col-span-1 flex justify-center ${!isEven ? 'md:order-2' : 'md:order-1'}`}>
-                                <motion.img 
-                                  {...FADE_IN}
-                                  src={project.images[index + 4]}
-                                  onClick={()=> setZoomedImage(project.images[index+4])}
-                                  alt={feature.title} 
-                                  className="w-full max-w-[280px] rounded-[2.5rem] border-[6px] border-zinc-900 shadow-2xl cursor-zoom-in hover:scale-[1.02] hover:border-zinc-800 transition-all duration-300 " 
-                                />
-                              </div>
-                            )}
-                              <div className={`prose prose-zinc invert ${featureImage ? 'md:col-span-2' : 'max-w-3xl'} ${featureImage && !isEven ? 'md:order-1' : 'md:order-2'}`}>
-                              <h4 className="text-white text-2xl font-bold mb-4">{feature.title}</h4>
-                              <p className="text-zinc-400 text-base leading-relaxed">
-                                {feature.desc}
-                              </p>
-                            </div>
-                            
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </motion.section>
-                )}
-          </div>
-
+          {hasGallery && (
+            <motion.section {...FADE_IN} className="mb-24">
+              <h3 className="text-3xl font-light text-white mb-8">Technical Documentation</h3>
+              <p className="text-zinc-500 text-sm mb-12 max-w-2xl leading-relaxed">
+                {project.userFlowDesc}
+              </p>
               
-        <aside className="lg:col-span-1 space-y-10">
-          <div className="sticky top-12">
-            <div className="mb-8">
-              <h4 className="text-white text-xs uppercase tracking-widest font-bold mb-4">Stack Tecnológico</h4>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                {project.images.slice(0, 4).map((img, i) => (
+                  <motion.div 
+                    key={i}
+                    {...FADE_IN}
+                    transition={{ ...FADE_IN.transition, delay: i * 0.1 }}
+                    className="group cursor-pointer"
+                    onClick={() => setZoomedImage(img)}
+                  >
+                    <img 
+                      src={img} 
+                      alt={`Step ${i + 1}`} 
+                      className="w-full aspect-video rounded-2xl border border-zinc-800/50 group-hover:border-zinc-700/70 bg-zinc-950 object-cover transition-all duration-300 group-hover:scale-[1.02]" 
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            </motion.section>
+          )}
+
+          {project.contributions && project.contributions.length > 0 && (
+            <motion.section {...FADE_IN} className="mb-24">
+              <h3 className="text-3xl font-light text-white mb-12">Key Contributions</h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 text-zinc-400 text-base leading-7">
+                {project.contributions.map((contribution, i) => (
+                  <div key={i} className="flex items-start gap-4 group">
+                    <div className="text-zinc-500 font-mono text-sm w-8 flex-shrink-0 pt-0.5">0{i+1}.</div>
+                    <p className="group-hover:text-zinc-300 transition-colors">{contribution}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+          )}
+
+          {project.features && project.features.length > 0 && (
+            <motion.section {...FADE_IN}>
+              <h3 className="text-3xl font-light text-white mb-16">Features</h3>
+              <div className="space-y-24">
+                {project.features?.map((feature, index) => {
+                  const isEven = index % 2 === 0;
+                  const featureImage = project.images && project.images[index + 4];
+                  return (
+                    <div key={index} className={`grid gap-12 items-start ${featureImage ? 'grid-cols-1 xl:grid-cols-3' : 'grid-cols-1'}`}>
+                      {featureImage && (
+                        <div className={`xl:col-span-1 flex justify-center ${!isEven ? 'xl:order-2' : 'xl:order-1'}`}>
+                          <motion.div 
+                            {...FADE_IN}
+                            className="group cursor-pointer"
+                            onClick={() => setZoomedImage(featureImage)}
+                          >
+                            <img 
+                              src={featureImage}
+                              alt={feature.title} 
+                              className="w-full max-w-sm rounded-3xl border-4 border-zinc-900/50 shadow-2xl group-hover:border-zinc-800/70 group-hover:scale-[1.02] transition-all duration-400 object-cover" 
+                            />
+                          </motion.div>
+                        </div>
+                      )}
+                      <div className={`prose prose-zinc invert ${featureImage ? 'xl:col-span-2' : ''} ${featureImage && !isEven ? 'xl:order-1' : 'xl:order-2'}`}>
+                        <h4 className="text-2xl font-light text-white mb-6">{feature.title}</h4>
+                        <p className="text-zinc-400 text-lg leading-8">
+                          {feature.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.section>
+          )}
+        </div>
+
+        <aside className="xl:col-span-1 space-y-12">
+          <div className="sticky top-28">
+            <div className="mb-10">
+              <h4 className="text-zinc-400 text-xs uppercase tracking-widest font-medium mb-6">Tech Stack</h4>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map(tag => (
-                  <span key={tag} className="px-3 py-1 bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs rounded-md">
+                  <span key={tag} className="px-4 py-2 bg-zinc-950/50 border border-zinc-800/50 text-zinc-400 text-sm rounded-xl font-medium hover:bg-zinc-900/50 transition-all duration-200">
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="mb-8 border-t border-zinc-900 pt-8">
-              <h4 className="text-white text-xs uppercase tracking-widest font-bold mb-2">Año</h4>
-              <p className="text-zinc-400">{project.year}</p>
+            <div className="mb-10 border-t border-zinc-900/50 pt-10">
+              <h4 className="text-zinc-400 text-xs uppercase tracking-widest font-medium mb-4">Year</h4>
+              <p className="text-zinc-500 text-lg font-light">{project.year}</p>
             </div>
-            {(project.githubUrl) && (
-              <div className="space-y-4 pt-4 border-t border-zinc-900">
-              <a 
-                href={project.githubUrl} 
-                target="_blank"
-                className="block w-full text-center py-3 bg-white text-black font-bold rounded-lg hover:bg-zinc-200 transition-all text-sm"
-              >
-                Github Code
-              </a>
+
+            {project.githubUrl && (
+              <div className="pt-6 border-t border-zinc-900/50">
+                <a 
+                  href={project.githubUrl} 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center py-4 bg-zinc-950 border border-zinc-800/50 text-white font-medium rounded-2xl hover:bg-zinc-900 hover:border-zinc-700 transition-all duration-300 text-sm backdrop-blur-sm"
+                >
+                  View Code →
+                </a>
               </div>
             )}
-            {(project.liveUrl) && (
-              <div>
+            
+            {project.liveUrl && (
+              <div className="pt-6 border-t border-zinc-900/50">
                 <a 
                   href={project.liveUrl} 
                   target="_blank"
-                  className="block w-full text-center py-3 border border-zinc-800 text-white font-bold rounded-lg hover:bg-zinc-900 transition-all text-sm"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center py-4 border border-zinc-800/50 text-zinc-300 font-medium rounded-2xl hover:bg-zinc-900/50 hover:text-white hover:border-zinc-700 transition-all duration-300 text-sm backdrop-blur-sm"
                 >
-                  Live Demo
+                  Live Demo →
                 </a>
-                </div>
-              )}
+              </div>
+            )}
           </div>
         </aside>
       </div>
@@ -179,17 +202,14 @@ export default function ProjectDetail() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
+            className="fixed inset-0 z-50 bg-black/98 flex items-center justify-center p-8 md:p-16 cursor-zoom-out"
             onClick={() => setZoomedImage(null)}
           >
             <motion.img 
               layoutId={zoomedImage}
               src={zoomedImage} 
-              className="max-w-full max-h-full object-contain rounded-md shadow-2xl"
+              className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl"
             />
-            <button className="absolute top-10 right-10 text-white font-mono text-xs tracking-widest">
-              ESC // CLOSE
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

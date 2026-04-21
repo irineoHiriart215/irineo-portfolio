@@ -7,7 +7,7 @@ export const projects = [
     status: "Completed",
     description: "A centralized management system designed to track technical requirements and system incidents. Built with a focus on traceability and operational transparency for engineering teams.",
     tags: ["Node.js", "Express.js", "React.js", "MySQL"],
-    color: "bg-blue-600",
+    color: "bg-emerald-600/15",
     fullDescription: "The development of this platform followed a rigorous engineering lifecycle, beginning with the critical phase of requirement elicitation and analysis to align technical goals with organizational needs. I contributed extensively to the initial system design, architecting the relational database schema and defining the UI/UX framework to ensure operational efficiency. My primary technical focus was the backend engineering, where I designed and developed a comprehensive suite of RESTful API endpoints to facilitate secure and scalable data orchestration. During the final stages of the project, I transitioned to the client-side implementation, optimizing frontend components and refining the interface to enhance the overall user experience and ensure a high standard of system reliability.",
     images: [
       "/projects/Requirement/MLogIn.png",
@@ -61,7 +61,7 @@ export const projects = [
     status: "Completed",
     description: "An independent dual-interface information system for urban parking management. Engineered for a high-performance mobile experience, real-time data synchronization and administrative zone management, featuring a redirection bridge to official municipal payment platforms.",
     tags: ["React Native", "Expo Go", "Google Maps API", "Node.js", "Express.js", "MySQL", "Zustand"],
-    color: "bg-orange-600",
+    color: "bg-slate-500/20",
     fullDescription:"An independent full-stack project developed by a team of three using Git. It is a real-time information system designed to manage and display urban parking data. While contributing to the React Native frontend, I primarily focused on the Backend (Node.js, Express, and MySQL), implementing the logic to manage parking zones and pricing dynamically. The system allows administrators to update parking rules in real-time and provides mobile users with accurate information before redirecting them to the official SEM La Plata app for payment.",
     images: [
       "/projects/Parking/Home.jpg",
@@ -95,7 +95,7 @@ export const projects = [
     status: "Completed",
     description: "Django-based platform with CI/CD pipelines via GitHub Actions and unit testing in a 5-person team.",
     tags: ["Django", "Python", "CI/CD", "GitHub Actions"],
-    color: "bg-pink-600",
+    color: "bg-indigo-600/15",
     fullDescription: "Developed by a team of five using Git, this project focuses on the robust orchestration of event lifecycle and ticket sales. My primary technical contribution centered on the backend infrastructure and the implementation of Software Quality standards. I engineered some of the CI/CD pipelines to automate testing and deployment, ensuring that every logic update maintained system integrity. The platform was designed to handle concurrent user requests.",
     images: [],
     githubUrl: "",

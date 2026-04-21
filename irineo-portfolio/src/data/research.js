@@ -9,7 +9,7 @@ export const researchWorks = [
     description: "A quantitative simulation and architectural analysis using Google's public cluster datasets (Borg). The study focuses on evaluating task scheduling efficiency, priority-preemption behaviors, and resource utilization in hyperscale data centers.",
     // We rename 'methodologies' to 'tags' for the sidebar
     tags: ["Discrete Event Simulation", "BigQuery", "SQL", "Data Modeling", "Cluster Orchestration"],
-    color: "bg-blue-900",
+    color: "bg-blue-600/15",
     // Ensure you have at least 4 images for the 'User Flow' section and 1 per feature
     images: [],
     githubUrl: "", 
@@ -40,7 +40,7 @@ export const researchWorks = [
     status: "Completed",
     description: "A quantitative research paper comparing PostgreSQL and DuckDB architectures for OLAP workloads, focusing on query latency and storage efficiency.",
     tags: ["PostgreSQL", "DuckDB", "OLAP", "Database Engineering", "Benchmark", "Data Analysis"],
-    color: "bg-blue-700",
+    color: "bg-zinc-500/20",
     images:[],
     fullDescription: "Developed as a research project for Database Administration at UTN FRLP in a team of four. The study conducts a comparative analysis between traditional row-oriented storage (PostgreSQL) and modern columnar engines (DuckDB). By executing analytical queries against a dataset of 3.48 million records, we quantified how vectorized execution and specialized compression impact performance in real-world OLAP scenarios.",
     features: [
@@ -74,7 +74,7 @@ export const researchWorks = [
     status: "Completed",
     description: "Predictive modeling of global cyberattack economic impacts using least squares regression to forecast infrastructure and security talent demand.",
     tags: ["Numerical Analysis", "Cybersecurity", "Least Squares", "Predictive Modeling", "Data Analysis"],
-    color: "bg-red-900",
+    color: "bg-teal-600/15",
     fullDescription: "A joint research project conducted for Numerical Analysis at UTN FRLP. The study analyzes 22 years of historical data on cyberattack-related monetary losses in the United States. By implementing and comparing linear, saturated growth, and exponential regression models through the least squares method, we quantified the accelerated expansion of the digital attack surface and its socio-economic consequences.",
     features: [
       { 
