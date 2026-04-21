@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import NavBar from './components/NavBar';
+import NavBar from './components/Navbar';
 import Hero from './components/Hero';
 import ScrollTop from './components/ScrollTop';
 import Contact from './components/Contact';
