@@ -192,6 +192,19 @@ export default function ProjectDetail() {
                 </a>
               </div>
             )}
+
+            {project.pdfUrl && (
+              <div className="pt-4">
+                <a 
+                  href={project.pdfUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-3 w-full py-4 bg-[#054754] text-[#fef4ce] font-bold rounded-xl hover:opacity-90 transition-all text-xs uppercase tracking-widest shadow-lg shadow-[#054754]/20"
+                >
+                  <FileText size={16} /> Ver Trabajo Completo (PDF)
+                </a>
+              </div>
+            )}
           </div>
         </aside>
       </div>

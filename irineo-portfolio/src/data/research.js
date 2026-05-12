@@ -27,7 +27,8 @@ export const researchWorks = [
       "Documented architectural insights regarding resource overcommitment strategies in cloud environments.",
       "Designed data visualization dashboards to present complex scheduling outcomes to academic stakeholders."
     ],
-    userFlowDesc: "The research methodology involved data extraction from Google BigQuery, followed by statistical modeling and a secondary simulation phase to validate theoretical resource efficiency."
+    userFlowDesc: "The research methodology involved data extraction from Google BigQuery, followed by statistical modeling and a secondary simulation phase to validate theoretical resource efficiency.",
+    pdfUrl: "/docs/TFI - Hiriart, Irineo - Ensayo Final.pdf"
   },
   {
     id: "db-performance-benchmark",
@@ -61,7 +62,8 @@ export const researchWorks = [
       "Analyzed I/O bottlenecks, specifically documenting PostgreSQL's dependence on the buffer pool compared to DuckDB's selective column reading.",
       "Drafted technical findings on how hardware optimizations (L1 cache locality) contribute to performance gains in modern analytical engines."
     ],
-    engineeringChallenges: "The primary challenge was ensuring a fair comparison between inherently different storage paradigms, which required careful data conversion from Parquet to CSV and normalizing hardware conditions to isolate architectural impact[cite: 246, 253]."
+    engineeringChallenges: "The primary challenge was ensuring a fair comparison between inherently different storage paradigms, which required careful data conversion from Parquet to CSV and normalizing hardware conditions to isolate architectural impact[cite: 246, 253].",
+    pdfUrl:"/docs/G13 - Paper.pdf"
 },
 {
     id: "cybersecurity-numerical-analysis",
@@ -94,6 +96,7 @@ export const researchWorks = [
       "Analyzed the correlation between technological adoption rates and the rising demand for specialized cybersecurity professionals.",
       "Authored a technical paper documenting the mathematical findings and their strategic implications for global security policy."
     ],
-    engineeringChallenges: "The primary challenge was maintaining statistical integrity while linearizing non-linear growth patterns (such as exponential and saturated growth), requiring precise application of logarithmic and inverse transformations to the raw data sets."
+    engineeringChallenges: "The primary challenge was maintaining statistical integrity while linearizing non-linear growth patterns (such as exponential and saturated growth), requiring precise application of logarithmic and inverse transformations to the raw data sets.",
+    pdfUrl:"/docs/Trabajo final - S32 - Burgos e Hiriart. AN .pdf"
 }
 ];
