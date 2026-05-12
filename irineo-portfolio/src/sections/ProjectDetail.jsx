@@ -194,14 +194,14 @@ export default function ProjectDetail() {
             )}
 
             {project.pdfUrl && (
-              <div className="pt-4">
+              <div className="pt-6 border-t border-zinc-900/50">
                 <a 
                   href={project.pdfUrl} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 w-full py-4 bg-[#054754] text-[#fef4ce] font-bold rounded-xl hover:opacity-90 transition-all text-xs uppercase tracking-widest shadow-lg shadow-[#054754]/20"
+                  className="block w-full bg-zinc-800 text-center py-4 border border-zinc-800/50 text-zinc-300 font-medium rounded-2xl hover:bg-zinc-900/50 hover:text-white hover:border-zinc-700 transition-all duration-300 text-sm backdrop-blur-sm"
                 >
-                  <FileText size={16} /> Ver Trabajo Completo (PDF)
+                  View Full Research Work
                 </a>
               </div>
             )}
