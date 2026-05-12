@@ -97,6 +97,6 @@ export const researchWorks = [
       "Authored a technical paper documenting the mathematical findings and their strategic implications for global security policy."
     ],
     engineeringChallenges: "The primary challenge was maintaining statistical integrity while linearizing non-linear growth patterns (such as exponential and saturated growth), requiring precise application of logarithmic and inverse transformations to the raw data sets.",
-    pdfUrl:"/docs/Trabajo final - S32 - Burgos e Hiriart. AN .pdf"
+    pdfUrl:"/docs/Trabajo final -  S32 - Burgos e Hiriart. AN .pdf"
 }
 ];
