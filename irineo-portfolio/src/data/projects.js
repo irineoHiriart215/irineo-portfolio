@@ -1,5 +1,49 @@
 export const projects = [
   {
+  id: "lapf-management-platform",
+  title: "LAPF Enterprise Management Platform",
+  type: "Enterprise Software - Capstone Project",
+  year: "2026",
+  status: "In Progress",
+  description: "An enterprise management platform designed to digitize treasury operations, automate payment reconciliation, and enforce administrative regulations for regional sports organizations.",
+  tags: ["Laravel", "PHP", "MariaDB", "PMBOK v6", "Software Architecture"],
+  color: "bg-blue-600/15",
+  fullDescription: "Developed as a formal extension and final degree project for the Liga Amateur Platense de Fútbol (LAPF) by a team of 5 systems engineering students, covering 30 affiliated institutions across 5 regional jurisdictions. The project addresses critical administrative and financial bottlenecks by replacing manual, error-prone workflows with a centralized digital infrastructure. Operating under a formal Service Agreement and following strict PMBOK v6 project management standards, the system digitizes treasury operations, automates bank reconciliation, and enforces regulatory controls for player transfers and disciplinary tracking.",
+  images: [
+    // Agrega aquí las capturas cuando estén disponibles en el desarrollo
+  ],
+  githubUrl: "",
+  liveUrl: "",
+  pdfUrl: "",
+  contributions: [
+    "Elicited functional requirements through direct discovery meetings with the League President and Treasurer, translating organizational priorities into formal system specifications",
+    "Analyzed and mapped internal administrative and treasury processes to design a tailored system architecture aligned with operational workflows.",
+    "Co-authored project charters, scope baselines, and management plans following PMBOK v6 standards to govern future full-stack development phases.",
+  ],
+  features: [
+    {
+      title: "Automated Treasury & Dynamic Account Ledger",
+      desc: "Engineered a centralized proof-of-payment upload system that dynamically updates club ledger balances and automates email notifications for upcoming or overdue debt."
+    },
+    {
+      title: "Automated Financial Reconciliation Engine",
+      desc: "Designed an automated reconciliation module to cross-reference incoming club payments against vendor costs, administrative expenses, and staff payroll."
+    },
+    {
+      title: "State-Based Administrative Lockouts",
+      desc: "Implemented automated enforcement rules that restrict administrative transactions (such as player transfers) for clubs exceeding 60-day debt thresholds."
+    },
+    {
+      title: "Eligibility & Disciplinary Tracking",
+      desc: "Created dedicated modules for senior player medical clearance validation and disciplinary sanction management for youth categories (6th division to infants)."
+    },
+    {
+      title: "Public Inter-League Transfer Registry",
+      desc: "Digitized physical book records into a public, searchable ledger for inter-league player transfers, ensuring transparency across affiliated clubs."
+    }
+  ]
+  },
+  {
     id: "incident-requirements-manager",
     title: "Requirement & Incident Management System",
     type: "System Design - Full-Stack Development",
