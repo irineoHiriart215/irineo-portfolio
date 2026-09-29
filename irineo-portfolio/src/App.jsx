@@ -18,15 +18,15 @@ function App() {
             <Route path='/' element={
               <>
               <Hero />
-              <div id="project"><ProjectShowcase /></div>
-              <div id="research"><ResearchShowcase/></div>
+              <div id="project" className="scroll-mt-24"><ProjectShowcase /></div>
+              <div id="research" className="scroll-mt-24"><ResearchShowcase/></div>
               </>
             } />
             <Route path='/project/:projectId' element={<ProjectDetail/>}/>
             <Route path='/research/:projectId' element={<ProjectDetail/>}/>
 
         </Routes>
-        <div id="contact"><Contact/></div>
+        <div id="contact" className="scroll-mt-24"><Contact/></div>
       </main>
     </Router>
   )

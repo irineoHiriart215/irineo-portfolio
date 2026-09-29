@@ -1,44 +1,130 @@
 import { motion } from 'framer-motion';
+import { HashLink } from 'react-router-hash-link';
+import { useContent } from '../content/useContent';
+import { links } from '../content';
 
-export default function Hero(){
-    return (
-    <section className="px-6 md:px-8 max-w-5xl mx-auto pt-32 pb-32">
-      <motion.div 
+export default function Hero() {
+  const { hero } = useContent();
+
+  return (
+    <section className="px-6 md:px-8 max-w-5xl mx-auto pt-32 pb-24">
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
+        transition={{ duration: 0.9, ease: 'easeOut' }}
       >
+        {/* Eyebrow */}
         <div className="flex items-center gap-4 mb-12">
-          <span className="text-zinc-400 font-medium text-sm uppercase tracking-widest">
-            UTN FRLP · Systems Engineering · 5th Year
+          <span className="text-text-secondary font-medium text-sm uppercase tracking-widest">
+            {hero.eyebrow}
           </span>
-          <div className="h-px flex-1 bg-gradient-to-r from-zinc-700/50 to-transparent"></div>
+
+          <div className="h-px flex-1 bg-gradient-to-r from-border/70 to-transparent" />
         </div>
 
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-[-0.02em] leading-[1.05] mb-10">
-          Building software <br />
-          <span className="font-normal text-zinc-200">for performance and scale.</span>
-        </h1>
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 lg:items-center">
+          {/* Main content */}
+          <div>
+            <h1 className="mb-8 text-5xl sm:text-6xl font-light tracking-[-0.035em] leading-[1.02] text-text-primary">
+              <span className="block">
+                {hero.titleLight}
+              </span>
 
-        <p className="text-zinc-400 text-lg md:text-xl max-w-2xl leading-8 mb-12 font-light">
-          Systems Engineering student focused on building reliable, efficient software. I work on backend systems, data-driven applications, and infrastructure where performance, clarity, and maintainability matter.
-        </p>
+              <span className="block mt-2 font-normal text-accent">
+                {hero.titleStrong}
+              </span>
+            </h1>
 
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start sm:items-center">
-          <a 
-            href="#engineering" 
-            className="group relative inline-block text-sm font-medium text-white border-b border-transparent pb-2 hover:border-white hover:text-white/90 transition-all duration-300 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-white after:to-transparent after:transition-all after:duration-300 hover:after:w-full"
-          >
-            Projects
-          </a>
-          <a 
-            href="#research" 
-            className="text-zinc-500 text-sm font-medium hover:text-zinc-300 transition-colors duration-300"
-          >
-            Technical Research
-          </a>
+            <p className="text-text-secondary text-lg leading-8 max-w-xl mb-7 font-light text-justify">
+              {hero.text}
+            </p>
+
+            {/* Current professional status */}
+            <div className="flex items-start gap-3 max-w-xl mb-10">
+              <span
+                className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+
+              <p className="text-sm leading-6 text-text-secondary">
+                {hero.status}
+              </p>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <HashLink
+                smooth
+                to="/#project"
+                className="inline-flex items-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-background hover:bg-accent-hover transition-colors duration-300"
+              >
+                {hero.ctaProjects}
+              </HashLink>
+
+              <a
+                href={links.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-text-secondary hover:text-accent-hover transition-colors duration-300"
+              >
+                {hero.ctaCv}
+              </a>
+
+              <a
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-text-secondary hover:text-accent-hover transition-colors duration-300"
+              >
+                GitHub
+              </a>
+
+              <a
+                href={links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-text-secondary hover:text-accent-hover transition-colors duration-300"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          {/* Current project */}
+          <aside className="relative border-l border-border pl-6">
+            <p className="text-xs uppercase tracking-[0.18em] text-text-muted mb-5">
+              {hero.now.label}
+            </p>
+
+            <div className="mb-6">
+              <h2 className="text-xl font-normal text-text-primary leading-snug mb-3">
+                {hero.now.title}
+              </h2>
+
+              <p className="text-sm text-text-secondary leading-6">
+                {hero.now.meta}
+              </p>
+            </div>
+
+            <div className="pt-5 border-t border-border/60">
+              <p className="text-xs uppercase tracking-[0.18em] text-text-muted mb-4">
+                {hero.stackLabel}
+              </p>
+
+              <ul className="flex flex-wrap gap-2">
+                {hero.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-md border border-border px-2.5 py-1 text-xs text-text-secondary hover:border-accent/50 hover:text-text-primary transition-colors duration-300"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
         </div>
       </motion.div>
     </section>
-  )
+  );
 }

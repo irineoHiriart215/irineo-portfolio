@@ -1,11 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  /* This creates the 'bg-background', 'bg-card', etc. classes automatically */
-  --color-background: #000000;
-  --color-card: #111111;
-  --color-card-hover: #18181b;
-  --color-accent: #3b82f6;
+  /* =========================
+     Backgrounds
+     ========================= */
+
+  --color-background: #07111F;
+  --color-surface: #0B1728;
+  --color-surface-hover: #102238;
+
+  /* =========================
+     Accent
+     ========================= */
+
+  --color-accent: #38BDF8;
+  --color-accent-hover: #7DD3FC;
+
+  /* =========================
+     Text
+     ========================= */
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+
+  /* =========================
+     Borders
+     ========================= */
+
+  --color-border: #1E293B;
+
+  /* ========================= Status ========================= */ 
+
+  --color-status-completed: #34D399;
+  --color-status-progress: #FBBF24;
 }
 
 :root {
@@ -13,11 +41,12 @@
 }
 
 body {
-  /* Using standard CSS variables linked to your theme */
   background-color: var(--color-background);
-  color: var(--color-zinc-400);
+  color: var(--color-text-secondary);
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 

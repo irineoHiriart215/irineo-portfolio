@@ -1,19 +1,41 @@
 import ProjectCard from './ProjectCard';
 import { projects } from '../data/projects';
+import { localizeProject } from '../content/localize';
+import { useContent, useLang } from '../content/useContent';
 
 export default function ProjectShowcase() {
+  const lang = useLang();
+  const { sections } = useContent();
+
+  const items = projects.map((project) =>
+    localizeProject(project, lang)
+  );
+
   return (
-    <section id="projects" className="px-6 md:px-8 max-w-5xl mx-auto py-24 border-t border-zinc-900/50">
-      <div className="flex justify-between items-end mb-16">
-        <div>
-          <h2 className="text-zinc-400 text-xs uppercase tracking-widest font-medium mb-3">Portfolio</h2>
-          <h3 className="text-4xl md:text-5xl font-light text-white leading-tight">Engineering Projects</h3>
-        </div>
+    <section
+      aria-labelledby="projects-title"
+      className="px-6 md:px-8 max-w-5xl mx-auto py-24 border-t border-border/50"
+    >
+      <div className="mb-16">
+        <p className="text-text-secondary text-xs uppercase tracking-widest font-medium mb-3">
+          {sections.projects.eyebrow}
+        </p>
+
+        <h2
+          id="projects-title"
+          className="text-4xl md:text-5xl font-light text-text-primary leading-tight"
+        >
+          {sections.projects.title}
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+        {items.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+          />
         ))}
       </div>
     </section>

@@ -1,58 +1,75 @@
 export const projects = [
   {
-  id: "lapf-management-platform",
-  title: "LAPF Enterprise Management Platform",
-  type: "Enterprise Software - Capstone Project",
-  year: "2026",
-  status: "In Progress",
-  description: "An enterprise management platform designed to digitize treasury operations, automate payment reconciliation, and enforce administrative regulations for regional sports organizations.",
-  tags: ["Laravel", "PHP", "MariaDB", "PMBOK v6", "Software Architecture"],
-  color: "bg-blue-600/15",
-  fullDescription: "Developed as a formal extension and final degree project for the Liga Amateur Platense de Fútbol (LAPF) by a team of 5 systems engineering students, covering 30 affiliated institutions across 5 regional jurisdictions. The project addresses critical administrative and financial bottlenecks by replacing manual, error-prone workflows with a centralized digital infrastructure. Operating under a formal Service Agreement and following strict PMBOK v6 project management standards, the system digitizes treasury operations, automates bank reconciliation, and enforces regulatory controls for player transfers and disciplinary tracking.",
-  images: [
-    // Agrega aquí las capturas cuando estén disponibles en el desarrollo
-  ],
-  githubUrl: "",
-  liveUrl: "",
-  pdfUrl: "",
-  contributions: [
-    "Elicited functional requirements through direct discovery meetings with the League President and Treasurer, translating organizational priorities into formal system specifications",
-    "Analyzed and mapped internal administrative and treasury processes to design a tailored system architecture aligned with operational workflows.",
-    "Co-authored project charters, scope baselines, and management plans following PMBOK v6 standards to govern future full-stack development phases.",
-  ],
-  features: [
-    {
-      title: "Automated Treasury & Dynamic Account Ledger",
-      desc: "Engineered a centralized proof-of-payment upload system that dynamically updates club ledger balances and automates email notifications for upcoming or overdue debt."
+    id: "lapf-management-platform",
+    kind: "project",
+    statusKey: "in-progress",
+    initial: "L",
+    year: "2026",
+    tags: ["PHP", "Laravel", "Tailwind CSS", "MariaDB", "SQLite", "GitLab"],
+    images: [],
+    githubUrl: "",
+    liveUrl: "",
+    pdfUrl: "",
+    featuresTitle: { es: "Alcance del proyecto", en: "Project scope" },
+    title: {
+      es: "Extensión del Sistema Administrativo de la LAPF",
+      en: "LAPF Administrative System Extension",
     },
-    {
-      title: "Automated Financial Reconciliation Engine",
-      desc: "Designed an automated reconciliation module to cross-reference incoming club payments against vendor costs, administrative expenses, and staff payroll."
+    type: {
+      es: "Proyecto final · Cliente real",
+      en: "Capstone project · Real client",
     },
-    {
-      title: "State-Based Administrative Lockouts",
-      desc: "Implemented automated enforcement rules that restrict administrative transactions (such as player transfers) for clubs exceeding 60-day debt thresholds."
+    status: { es: "En curso", en: "In progress" },
+    description: {
+      es: "Módulos de sanciones, pagos y estados de cuenta sobre el sistema existente de la Liga Amateur Platense de Fútbol. Equipo de 5 personas, convenio formal con la UTN y más de 30 instituciones.",
+      en: "Sanctions, payments and account-statement modules built on top of the Liga Amateur Platense de Fútbol's existing system. 5-person team, formal agreement with UTN, 30+ institutions.",
     },
-    {
-      title: "Eligibility & Disciplinary Tracking",
-      desc: "Created dedicated modules for senior player medical clearance validation and disciplinary sanction management for youth categories (6th division to infants)."
+    role: {
+      es: "Módulo de sanciones, relevamiento de requerimientos y análisis de código heredado",
+      en: "Sanctions module, requirements gathering and legacy code analysis",
     },
-    {
-      title: "Public Inter-League Transfer Registry",
-      desc: "Digitized physical book records into a public, searchable ledger for inter-league player transfers, ensuring transparency across affiliated clubs."
-    }
-  ]
+    fullDescription: {
+      es: "Proyecto final de carrera de un equipo de 5 estudiantes de Ingeniería en Sistemas, desarrollado bajo un convenio formal entre la UTN FRLP y la Liga Amateur Platense de Fútbol (LAPF). Extiende el sistema administrativo web de la liga con módulos de sanciones, conciliación económica, pagos y estados de cuenta para más de 30 instituciones afiliadas de 5 jurisdicciones, con el objetivo de reemplazar procesos manuales de tesorería y control disciplinario. Se gestiona bajo PMBOK v6: antes de comenzar el desarrollo, el equipo completó ocho entregas teóricas de planificación, entre ellas los planes de gestión de riesgos y de presupuesto. El código se versiona en GitLab. La base de datos del sistema es MariaDB y el equipo desarrolla con SQLite, el motor por defecto de Laravel. Actualmente está en desarrollo y todavía no se usa en producción.",
+      en: "Capstone project by a team of 5 Systems Engineering students, developed under a formal agreement between UTN FRLP and the Liga Amateur Platense de Fútbol (LAPF). It extends the league's existing web administrative system with sanctions, financial reconciliation, payments and account-statement modules for more than 30 affiliated institutions across 5 jurisdictions, aiming to replace manual treasury and disciplinary processes. It is managed under PMBOK v6: before development started, the team completed eight theoretical planning deliverables, including the risk and budget management plans. The code is versioned in GitLab. The system's database is MariaDB, and the team develops with SQLite, Laravel's default engine. It is currently under development and not yet in production use.",
+    },
+    contributions: {
+      es: [
+        "Desarrollo del módulo de aplicación de sanciones, que continúo ampliando a medida que avanza el proyecto.",
+        "Elicitación de requisitos junto al equipo.",
+        "Interpretación del código heredado sobre el que se construye la extensión.",
+        "Participación, junto a todo el equipo, en ocho entregas teóricas previas al desarrollo bajo PMBOK v6, entre ellas los planes de gestión de riesgos y de presupuesto.",
+      ],
+      en: [
+        "Developing the sanctions module, which I keep extending as the project advances.",
+        "Requirements elicitation together with the team.",
+        "Interpreting the legacy code the extension builds on.",
+        "Taking part, with the whole team, in eight theoretical deliverables before development under PMBOK v6, including the risk and budget management plans.",
+      ],
+    },
+    features: {
+      es: [
+        { title: "Estados de cuenta y comprobantes", desc: "Carga de comprobantes de pago por parte de los clubes y actualización del saldo de cada cuenta." },
+        { title: "Control de mora", desc: "Notificaciones por email de deudas próximas a vencer o vencidas, y restricción de operaciones administrativas (como el pase de jugadores) para clubes con más de 60 días de deuda." },
+        { title: "Sanciones disciplinarias", desc: "Aplicación y seguimiento de sanciones, incluidas las categorías juveniles (de sexta división a infantiles)." },
+        { title: "Habilitación de jugadores", desc: "Validación de aptos médicos de jugadores de categorías mayores." },
+        { title: "Registro público de pases", desc: "Digitalización de los libros físicos en un registro público y consultable de pases entre ligas." },
+      ],
+      en: [
+        { title: "Account statements and receipts", desc: "Clubs upload payment receipts and each account balance is updated." },
+        { title: "Arrears control", desc: "Email notifications for upcoming or overdue debts, and restriction of administrative operations (such as player transfers) for clubs with more than 60 days of debt." },
+        { title: "Disciplinary sanctions", desc: "Application and tracking of sanctions, including youth categories (from 6th division to infants)." },
+        { title: "Player eligibility", desc: "Validation of medical clearances for senior-category players." },
+        { title: "Public transfer registry", desc: "Digitization of the physical record books into a public, searchable registry of inter-league transfers." },
+      ],
+    },
   },
   {
     id: "incident-requirements-manager",
-    title: "Requirement & Incident Management System",
-    type: "System Design - Full-Stack Development",
+    kind: "project",
+    statusKey: "completed",
+    initial: "R",
     year: "2024",
-    status: "Completed",
-    description: "A centralized management system designed to track technical requirements and system incidents. Built with a focus on traceability and operational transparency for engineering teams.",
-    tags: ["Node.js", "Express.js", "React.js", "MySQL"],
-    color: "bg-emerald-600/15",
-    fullDescription: "The development of this platform followed a rigorous engineering lifecycle, beginning with the critical phase of requirement elicitation and analysis to align technical goals with organizational needs. I contributed extensively to the initial system design, architecting the relational database schema and defining the UI/UX framework to ensure operational efficiency. My primary technical focus was the backend engineering, where I designed and developed a comprehensive suite of RESTful API endpoints to facilitate secure and scalable data orchestration. During the final stages of the project, I transitioned to the client-side implementation, optimizing frontend components and refining the interface to enhance the overall user experience and ensure a high standard of system reliability.",
+    tags: ["Node.js", "Express", "React", "Sequelize", "MySQL", "JWT"],
     images: [
       "/projects/Requirement/MLogIn.png",
       "/projects/Requirement/MReqFilters.png",
@@ -64,105 +81,185 @@ export const projects = [
       "/projects/Requirement/MReqHome.png",
       "/projects/Requirement/NewReq.png",
     ],
-    githubUrl: "",
+    githubUrl: "https://github.com/bekermanmatias/G10-RAIM-Disenio",
     liveUrl: "",
-    contributions: [
-    "Led the requirement elicitation and analysis phase, translating complex business workflows into a structured technical roadmap.",
-    "Architected and developed a comprehensive RESTful API layer to orchestrate secure data delivery and enforce strict state-machine logic for incident transitions.",
-    "Spearheaded the mobile-first UX design, implementing strategic information architecture to prioritize critical data points and optimize workflows for users on the move.",
-    "Designed a highly normalized PostgreSQL database schema optimized for high-density data management, ensuring departmental isolation and full auditability.",
-    "Orchestrated the transition to frontend development, refining UI components and implementing complex client-side logic to reduce operational friction for end-users.",
-    "Integrated a requirement-linking engine to ensure full traceability and impact analysis, aligning the system with ISO 9001 software quality management standards."
-  ],
-  features: [
-    {
-      title: "Cross-Module Dependency & Traceability",
-      desc: "Engineered a relational mapping system that links technical requirements with concurrent incidents. This provides a rigorous audit trail and facilitates proactive impact analysis during the system’s development lifecycle."
+
+    title: {
+      es: "Sistema de Gestión de Requerimientos e Incidencias",
+      en: "Requirements & Incident Management System",
     },
-    {
-      title: "Enterprise RBAC & Directory Orchestration",
-      desc: "Developed a centralized directory for managing employee profiles and departmental assignments, integrated with a Role-Based Access Control (RBAC) model to ensure data security and operational isolation."
+    type: {
+      es: "Proyecto universitario · Full-stack",
+      en: "University project · Full-stack",
     },
-    {
-      title: "Multi-Dimensional Query Engine",
-      desc: "Implemented an advanced filtering layer designed for high-density datasets. This allows administrators to perform multi-parameter queries in real-time, isolating critical incidents by priority, status, or type to maintain operational visibility."
+    status: { es: "Completado", en: "Completed" },
+    description: {
+      es: "Sistema web para gestionar requerimientos e incidencias técnicas, con trazabilidad entre ambos, estados con reglas de transición y control de acceso por roles. API REST de más de 40 endpoints, desarrollada en pareja con React, Node.js y MySQL.",
+      en: "Web system for managing technical requirements and incidents, with traceability between the two, states with transition rules and role-based access control. REST API with 40+ endpoints, built as a pair with React, Node.js and MySQL.",
     },
-    {
-    title: "Context-Aware Mobile Interface",
-    desc: "Designed a specialized mobile experience focused on field operations. By applying strategic information architecture, the interface prioritizes high-impact data—such as urgent status updates and real-time alerts—ensuring maximum utility and minimal cognitive load for users in mobile environments."
+    role: {
+      es: "Base de datos, API REST y autenticación; revisión del frontend",
+      en: "Database, REST API and authentication; frontend review",
+    },
+    fullDescription: {
+      es: "Sistema web para gestionar requerimientos e incidencias técnicas a lo largo de su ciclo de vida, desarrollado en pareja con React, Node.js, Express y MySQL. Los requerimientos del sistema fueron definidos por la cátedra; el trabajo consistió en diseñarlo y construirlo. El desarrollo se dividió entre backend y frontend, y cada integrante revisó el código de la parte del otro. El backend expone una API REST de más de 40 endpoints, con autenticación basada en tokens JWT y control de acceso por roles validado en el servidor. Las incidencias siguen estados con reglas de transición y pueden vincularse con requerimientos. El frontend en React consume la API e incluye una versión adaptada a celular.",
+      en: "Web system for managing technical requirements and incidents across their lifecycle, built as a pair with React, Node.js, Express and MySQL. The system's requirements were defined by the course; the work was to design and build it. Development was split between backend and frontend, and each of us reviewed the other's code. The backend exposes a REST API with more than 40 endpoints, with JWT token authentication and role-based access control validated on the server. Incidents follow states with transition rules and can be linked to requirements. The React frontend consumes the API and includes a mobile-adapted version.",
+    },
+    contributions: {
+      es: [
+        "Modelado de la base de datos en MySQL con Sequelize (8 modelos), con esquema entidad-relación e integridad referencial.",
+        "Desarrollo de una API REST con Node.js y Express de más de 40 endpoints.",
+        "Implementación de autenticación con JWT y control de acceso por roles (RBAC), validado en el servidor y consumido desde React.",
+        "Trabajo en pareja con Git: división entre backend y frontend y revisión cruzada del código de la parte del otro.",
+      ],
+      en: [
+        "Modeling the MySQL database with Sequelize (8 models), with an entity-relationship schema and referential integrity.",
+        "Building a REST API with Node.js and Express with more than 40 endpoints.",
+        "Implementing JWT authentication and role-based access control (RBAC), validated on the server and consumed from React.",
+        "Working as a pair with Git: backend/frontend split and cross code review of each other's work.",
+      ],
+    },
+    features: {
+      es: [
+        { title: "Estados con reglas de transición", desc: "Las incidencias solo pueden pasar de un estado a los estados permitidos, y no se pueden saltear pasos.", image: null },
+        { title: "Trazabilidad", desc: "Vinculación entre requerimientos e incidencias.", image: "/projects/Requirement/ReqHome.png" },
+        { title: "Autenticación y roles", desc: "Inicio de sesión con JWT y permisos por rol validados en el servidor.", image: "/projects/Requirement/UsersHome.png" },
+        { title: "Filtrado de listados", desc: "Filtros por prioridad, estado y tipo sobre los listados.", image: "/projects/Requirement/ReqFilters.png" },
+        { title: "Interfaz adaptada a celular", desc: "Versión móvil de las pantallas principales, con menú desplegable.", image: "/projects/Requirement/MReqHome.png" },
+      ],
+      en: [
+        { title: "State transition rules", desc: "Incidents can only move from one state to the allowed ones, and steps cannot be skipped.", image: null },
+        { title: "Traceability", desc: "Links between requirements and incidents.", image: "/projects/Requirement/ReqHome.png" },
+        { title: "Authentication and roles", desc: "JWT login and role permissions validated on the server.", image: "/projects/Requirement/UsersHome.png" },
+        { title: "List filtering", desc: "Filters by priority, status and type over the lists.", image: "/projects/Requirement/ReqFilters.png" },
+        { title: "Mobile-adapted interface", desc: "Mobile version of the main screens, with a dropdown menu.", image: "/projects/Requirement/MReqHome.png" },
+      ],
+    },
   },
   {
-    title: "Integrity-First Input Validation",
-    desc: "Implemented a rigorous frontend validation engine and custom error-handling framework. This ensures data consistency at the point of entry, preventing incomplete requirement submissions and maintaining the overall reliability of the system’s relational records."
-  }
-  ]
+    id: "event-management-platform",
+    kind: "project",
+    statusKey: "completed",
+    initial: "E",
+    year: "2025",
+    tags: ["Django", "Python", "Playwright", "GitHub Actions", "Docker"],
+    images: [],
+    githubUrl: "https://github.com/irineoHiriart215/eventhub",
+    liveUrl: "",
+
+    title: {
+      es: "Plataforma de Gestión de Eventos y Entradas",
+      en: "Event & Ticket Management Platform",
+    },
+    type: {
+      es: "Proyecto universitario · Full-stack y testing",
+      en: "University project · Full-stack and testing",
+    },
+    status: { es: "Completado", en: "Completed" },
+    description: {
+      es: "Plataforma web para gestionar eventos y vender entradas, desarrollada con Django en un equipo de 5 personas. Incluye tests unitarios, de integración y end-to-end, y CI/CD con GitHub Actions y Docker.",
+      en: "Web platform for managing events and selling tickets, built with Django by a 5-person team. Includes unit, integration and end-to-end tests, and CI/CD with GitHub Actions and Docker.",
+    },
+    role: {
+      es: "Backend, testing y pipeline de CI/CD",
+      en: "Backend, testing and CI/CD pipeline",
+    },
+    fullDescription: {
+      es: "Plataforma web de gestión de eventos y venta de entradas desarrollada por un equipo de 5 personas con Django (arquitectura MVC) y una base de datos relacional. Incorpora testing en tres niveles y un pipeline de integración continua que ejecuta las pruebas en cada pull request. El trabajo en equipo se organizó con Git y pull requests.",
+      en: "Web platform for event management and ticket sales, built by a 5-person team with Django (MVC architecture) and a relational database. It includes three levels of testing and a continuous integration pipeline that runs the tests on every pull request. The team worked with Git and pull requests.",
+    },
+    contributions: {
+      es: [
+        "Escritura de tests unitarios, de integración y end-to-end con Playwright.",
+        "Configuración de un pipeline de CI/CD con GitHub Actions, integrado con Docker y Docker Compose, que ejecuta los tests automáticamente en cada pull request.",
+        "Desarrollo en equipo de 5 personas con Git y pull requests.",
+      ],
+      en: [
+        "Writing unit, integration and end-to-end tests with Playwright.",
+        "Setting up a CI/CD pipeline with GitHub Actions, integrated with Docker and Docker Compose, that runs the tests automatically on every pull request.",
+        "Working in a 5-person team with Git and pull requests.",
+      ],
+    },
+    features: {
+      es: [
+        { title: "Arquitectura MVC", desc: "Aplicación Django con base de datos relacional." },
+        { title: "Testing en tres niveles", desc: "Pruebas unitarias, de integración y end-to-end con Playwright." },
+        { title: "Integración continua", desc: "Pipeline con GitHub Actions y Docker que valida cada pull request." },
+      ],
+      en: [
+        { title: "MVC architecture", desc: "Django application with a relational database." },
+        { title: "Three-level testing", desc: "Unit, integration and end-to-end tests with Playwright." },
+        { title: "Continuous integration", desc: "GitHub Actions and Docker pipeline that validates every pull request." },
+      ],
+    },
   },
   {
     id: "measured-parking-app",
-    title: "Measured Parking App",
-    type: "Mobile Applications Development",
+    kind: "project",
+    statusKey: "completed",
+    initial: "E",
     year: "2025",
-    status: "Completed",
-    description: "An independent dual-interface information system for urban parking management. Engineered for a high-performance mobile experience, real-time data synchronization and administrative zone management, featuring a redirection bridge to official municipal payment platforms.",
-    tags: ["React Native", "Expo Go", "Google Maps API", "Node.js", "Express.js", "MySQL", "Zustand"],
-    color: "bg-slate-500/20",
-    fullDescription:"An independent full-stack project developed by a team of three using Git. It is a real-time information system designed to manage and display urban parking data. While contributing to the React Native frontend, I primarily focused on the Backend (Node.js, Express, and MySQL), implementing the logic to manage parking zones and pricing dynamically. The system allows administrators to update parking rules in real-time and provides mobile users with accurate information before redirecting them to the official SEM La Plata app for payment.",
+    tags: ["React Native", "Expo", "Context API", "Google Directions API", "AsyncStorage"],
     images: [
       "/projects/Parking/Home.jpg",
-      "/projects/Parking/UserInfo.jpeg", 
-      "/projects/Parking/ZoneSelection.jpeg",      
+      "/projects/Parking/UserInfo.jpeg",
+      "/projects/Parking/ZoneSelection.jpeg",
       "/projects/Parking/UserHome.jpeg",
       "/projects/Parking/Parking.jpeg",
-      "/projects/Parking/Advise.jpeg", 
-      "/projects/Parking/NewZone.jpeg"
+      "/projects/Parking/Advise.jpeg",
+      "/projects/Parking/NewZone.jpeg",
     ],
-    githubUrl: "", 
-    liveUrl: "",
-    features: [
-      { title: "Dynamic Administrative Control", desc: "A centralized interface for real-time management of parking zones, operating hours, and pricing rules." },
-      { title: "Map-Based Information Layer", desc: "Interactive mobile interface using Google Maps for consulting parking zones and active regulations based on geolocation." },
-      { title: "Official Service Bridge", desc: "Automated redirection logic that facilitates the transition from information discovery to the official municipal payment platform." }
-    ],
-    contributions: [
-      "Designed and implemented the MySQL relational database schema to manage dynamic zone pricing and user records.",
-      "Developed the RESTful API using Node.js and Express to handle administrative updates and mobile data requests.",
-      "Integrated Google Maps SDK on the mobile client to visualize parking boundaries and user geolocation.",
-      "Managed version control and collaborative workflows using Git within a team of three developers.",
-      "Developed the redirection logic to ensure a reliable handoff between the custom information system and external municipal apps."
-    ]
-  },
-  {
-    id: "event-management-paltform",
-    title: "Event & Ticket Management Platform",
-    type: "Software Engineering Project (Full-Stack, QA)",
-    year: "2025",
-    status: "Completed",
-    description: "Django-based platform with CI/CD pipelines via GitHub Actions and unit testing in a 5-person team.",
-    tags: ["Django", "Python", "CI/CD", "GitHub Actions"],
-    color: "bg-indigo-600/15",
-    fullDescription: "Developed by a team of five using Git, this project focuses on the robust orchestration of event lifecycle and ticket sales. My primary technical contribution centered on the backend infrastructure and the implementation of Software Quality standards. I engineered some of the CI/CD pipelines to automate testing and deployment, ensuring that every logic update maintained system integrity. The platform was designed to handle concurrent user requests.",
-    images: [],
     githubUrl: "",
     liveUrl: "",
-    features: [
-      { 
-        title: "Automated CI/CD Pipeline", 
-        desc: "Implementation of GitHub Actions for automated building, testing, and deployment to maintain a stable production environment." 
-      },
-      { 
-        title: "Transactional Ticket Logic", 
-        desc: "Secure backend implementation for ticket generation and distribution, preventing double-booking and ensuring data consistency." 
-      },
-      { 
-        title: "Scalable Event Management", 
-        desc: "Administrative tools for real-time creation and monitoring of large-scale events and inventory." 
-      }
-    ],
-    contributions: [
-      "Architected the CI/CD workflow using GitHub Actions to automate unit testing and integration checks.",
-      "Implemented a comprehensive unit testing suite using Jest to ensure logic reliability across critical backend services.",
-      "Developed RESTful API endpoints for ticket transactions and user authentication using Node.js and Express.",
-      "Collaborated in a team of five, managing complex merge strategies and Pull Requests to maintain code quality."
-    ],
-  }
+
+    title: {
+      es: "Aplicación Móvil de Estacionamiento Medido",
+      en: "Metered Parking Mobile App",
+    },
+    type: {
+      es: "Proyecto universitario · Desarrollo móvil",
+      en: "University project · Mobile development",
+    },
+    status: { es: "Completado", en: "Completed" },
+    description: {
+      es: "App móvil que guarda dónde estacionaste, calcula y muestra la ruta de regreso al vehículo y deriva a la app oficial del SEM La Plata para pagar. Equipo de 3 personas, con roles de usuario y administrador.",
+      en: "Mobile app that saves where you parked, calculates and shows the route back to your vehicle, and redirects to the official SEM La Plata app for payment. 3-person team, with user and admin roles.",
+    },
+    role: {
+      es: "Desarrollo de la app móvil en equipo de 3 personas",
+      en: "Mobile app development in a 3-person team",
+    },
+    fullDescription: {
+      es: "App móvil multiplataforma desarrollada por un equipo de 3 personas con React Native y Expo. Guarda la ubicación donde se estacionó el vehículo y calcula la ruta de regreso: envía el origen y el destino a una API de direcciones de Google y decodifica la respuesta con polyline para dibujar el recorrido. Tiene roles de usuario y administrador, con gestión de las zonas de pago a cargo del administrador. No procesa pagos: deriva al usuario a la app oficial del SEM La Plata, o a su descarga.",
+      en: "Cross-platform mobile app built by a 3-person team with React Native and Expo. It saves the location where the vehicle was parked and calculates the route back: it sends the origin and destination to a Google directions API and decodes the response with polyline to draw the path. It has user and admin roles, with payment-zone management handled by the admin. It does not process payments: it redirects the user to the official SEM La Plata app, or to its download page.",
+    },
+    contributions: {
+      es: [
+        "Desarrollo de la app en equipo de 3 personas con React Native y Expo, con control de versiones en Git.",
+        "Cálculo y visualización de la ruta de regreso al vehículo mediante una API de direcciones de Google, decodificando la respuesta con polyline.",
+        "Manejo de estado global con Context API para controlar el inicio y el fin del estacionamiento.",
+        "Implementación de roles de administrador y usuario, con gestión de zonas de pago a cargo del administrador.",
+        "Redirección a la app oficial del SEM La Plata, o a su descarga, para realizar el pago.",
+      ],
+      en: [
+        "Building the app in a 3-person team with React Native and Expo, with Git version control.",
+        "Calculating and displaying the route back to the vehicle through a Google directions API, decoding the response with polyline.",
+        "Managing global state with Context API to control the start and end of a parking session.",
+        "Implementing admin and user roles, with payment-zone management handled by the admin.",
+        "Redirecting to the official SEM La Plata app, or to its download page, to make the payment.",
+      ],
+    },
+    features: {
+      es: [
+        { title: "Ubicación y ruta de regreso", desc: "Guarda dónde se estacionó el vehículo y dibuja el camino para volver a él a partir de una API de direcciones de Google." },
+        { title: "Derivación al pago oficial", desc: "Abre la app oficial del SEM La Plata o su página de descarga." },
+        { title: "Zonas de pago", desc: "Los administradores gestionan las zonas de pago." },
+      ],
+      en: [
+        { title: "Location and route back", desc: "Saves where the vehicle was parked and draws the way back to it using a Google directions API." },
+        { title: "Redirect to official payment", desc: "Opens the official SEM La Plata app or its download page." },
+        { title: "Payment zones", desc: "Admins manage the payment zones." },
+      ],
+    },
+  },
 ];
