@@ -14,27 +14,30 @@ export default function ResearchShowcase() {
   return (
     <section
       id="research"
+      aria-labelledby="research-title"
       className="px-6 md:px-8 max-w-5xl mx-auto py-24 border-t border-border/50"
     >
-      <div className="flex justify-between items-end mb-16">
-        <div>
-          <h2 className="text-text-secondary text-xs uppercase tracking-widest font-medium mb-3">
-            {sections.research.eyebrow}
-          </h2>
+      <div className="mb-16">
+        <p className="text-text-secondary text-xs uppercase tracking-widest font-medium mb-3">
+          {sections.research.eyebrow}
+        </p>
 
-          <h3 className="text-4xl md:text-5xl font-light text-text-primary leading-tight">
-            {sections.research.title}
-          </h3>
-        </div>
+        <h2
+          id="research-title"
+          className="text-4xl md:text-5xl font-light text-text-primary leading-tight"
+        >
+          {sections.research.title}
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {items.map((work, index) => (
-          <ProjectCard
-            key={work.id}
-            project={work}
-            index={index}
-          />
+        {items.map((project, index) => (
+          <div
+            key={project.id}
+            className={`h-full ${index === 0 ? 'lg:col-span-2' : ''}`}
+          >
+            <ProjectCard project={project} index={index} />
+          </div>
         ))}
       </div>
     </section>

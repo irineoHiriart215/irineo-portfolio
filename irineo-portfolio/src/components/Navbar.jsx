@@ -44,10 +44,16 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="text-text-secondary hover:text-accent-hover transition-colors duration-300 uppercase"
+            className="ml-2 px-2.5 py-1 rounded-md border border-border/80 bg-surface/50 hover:border-accent/50 text-xs font-medium tracking-wider transition-colors duration-300 flex items-center gap-1.5"
             aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
           >
-            {lang === 'es' ? 'EN' : 'ES'}
+            <span className={lang === 'es' ? 'text-text-primary' : 'text-text-secondary/60'}>
+              ES
+            </span>
+            <span className="text-border">/</span>
+            <span className={lang === 'en' ? 'text-text-primary' : 'text-text-secondary/60'}>
+              EN
+            </span>
           </button>
         </div>
 
@@ -98,11 +104,20 @@ export default function Navbar() {
 
             <button
               type="button"
-              onClick={toggleLanguage}
-              className="py-3 text-left text-text-secondary hover:text-accent-hover transition-colors uppercase"
+              onClick={() => {
+                toggleLanguage();
+                close();
+              }}
+              className="mt-2 w-fit px-3 py-1.5 rounded-md border border-border/80 bg-surface/50 text-xs font-medium tracking-wider flex items-center gap-2"
               aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
             >
-              {lang === 'es' ? 'EN' : 'ES'}
+              <span className={lang === 'es' ? 'text-text-primary' : 'text-text-secondary/60'}>
+                ES
+              </span>
+              <span className="text-border">/</span>
+              <span className={lang === 'en' ? 'text-text-primary' : 'text-text-secondary/60'}>
+                EN
+              </span>
             </button>
           </div>
         </div>

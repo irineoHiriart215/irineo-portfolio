@@ -31,11 +31,12 @@ export default function ProjectShowcase() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {items.map((project, index) => (
-          <ProjectCard
+          <div
             key={project.id}
-            project={project}
-            index={index}
-          />
+            className={`h-full ${index === 0 ? 'lg:col-span-2' : ''}`}
+          >
+            <ProjectCard project={project} index={index} />
+          </div>
         ))}
       </div>
     </section>

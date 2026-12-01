@@ -3,22 +3,26 @@ import { links } from '../content';
 import { useContent } from '../content/useContent';
 
 export default function Contact() {
-  const { contact } = useContent();
+  const { contact, hero } = useContent();
 
   return (
     <footer
       id="contact"
+      aria-labelledby="contact-title"
       className="px-6 md:px-8 max-w-5xl mx-auto py-28 border-t border-border/50"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
         <div>
-          <h2 className="text-text-secondary text-xs uppercase tracking-widest font-medium mb-4">
+          <p className="text-text-secondary text-xs uppercase tracking-widest font-medium mb-4">
             {contact.eyebrow}
-          </h2>
+          </p>
 
-          <h3 className="text-4xl md:text-5xl font-light text-text-primary leading-tight mb-6">
+          <h2
+            id="contact-title"
+            className="text-4xl md:text-5xl font-light text-text-primary leading-tight mb-6"
+          >
             {contact.title}
-          </h3>
+          </h2>
 
           <p className="text-text-secondary text-lg max-w-md leading-7">
             {contact.description}
@@ -26,7 +30,7 @@ export default function Contact() {
         </div>
 
         <div className="flex flex-col gap-8 justify-center lg:items-end">
-          <div className="space-y-1">
+          <div className="space-y-1.5 lg:text-right">
             <a
               href="mailto:irineohi215@gmail.com"
               className="group block text-text-secondary text-base font-medium hover:text-text-primary transition-colors duration-300 border-b border-transparent hover:border-text-secondary pb-1"
@@ -42,12 +46,21 @@ export default function Contact() {
             </a>
           </div>
 
-          <div className="flex gap-6 pt-2">
+          <div className="flex flex-wrap gap-4 pt-2">
+            <a
+              href={hero.cvUrl || links.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-3 border border-border rounded-md text-sm font-medium text-text-primary hover:border-accent/40 hover:bg-surface-hover transition-all duration-300"
+            >
+              {hero.ctaCv}
+            </a>
+
             <a
               href={links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group px-4 py-3 border border-border rounded-md text-sm font-medium text-text-secondary hover:text-text-primary hover:border-accent/40 hover:bg-surface-hover transition-all duration-300"
+              className="px-4 py-3 border border-border rounded-md text-sm font-medium text-text-secondary hover:text-text-primary hover:border-accent/40 hover:bg-surface-hover transition-all duration-300"
               aria-label="GitHub"
             >
               GitHub
@@ -57,7 +70,7 @@ export default function Contact() {
               href={links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group px-4 py-3 border border-border rounded-md text-sm font-medium text-text-secondary hover:text-text-primary hover:border-accent/40 hover:bg-surface-hover transition-all duration-300"
+              className="px-4 py-3 border border-border rounded-md text-sm font-medium text-text-secondary hover:text-text-primary hover:border-accent/40 hover:bg-surface-hover transition-all duration-300"
               aria-label="LinkedIn"
             >
               LinkedIn

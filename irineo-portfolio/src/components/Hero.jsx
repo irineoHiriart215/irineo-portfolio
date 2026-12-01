@@ -35,16 +35,15 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="text-text-secondary text-lg leading-8 max-w-xl mb-7 font-light text-justify">
+            <p className="text-text-secondary text-lg leading-8 max-w-xl mb-7 font-light text-left">
               {hero.text}
             </p>
 
-            {/* Current professional status */}
             <div className="flex items-start gap-3 max-w-xl mb-10">
-              <span
-                className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"
-                aria-hidden="true"
-              />
+              <span className="relative mt-2 flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+              </span>
 
               <p className="text-sm leading-6 text-text-secondary">
                 {hero.status}
@@ -62,10 +61,10 @@ export default function Hero() {
               </HashLink>
 
               <a
-                href={links.cv}
+                href={hero.cvUrl || links.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-medium text-text-secondary hover:text-accent-hover transition-colors duration-300"
+                className="inline-flex items-center rounded-md border border-border px-4 py-2.5 text-sm font-medium text-text-primary hover:border-accent/60 hover:text-accent-hover transition-colors duration-300"
               >
                 {hero.ctaCv}
               </a>

@@ -1,5 +1,129 @@
 export const researchWorks = [
   {
+    id: "network-digital-twins-mcp",
+    kind: "research",
+    statusKey: "completed",
+    initial: "N",
+    year: "2026",
+    tags: ["MCP", "Digital Twins", "GNS3", "MikroTik RouterOS", "OSPF", "Python", "Network Security"],
+    images: ["/research/Poster-mcp.jpg"],
+    githubUrl: "https://github.com/Shelldaza/goys-tp4-integrador",
+    liveUrl: "",
+    pdfUrl: "/docs/TP 4 - Integrador - Daza, Hiriart.pdf",
+
+    title: {
+      es: "Gemelos digitales de redes e IA mediante MCP",
+      en: "Network Digital Twins & AI via MCP",
+    },
+    type: {
+      es: "Proyecto integrador y demo en vivo · Gestión Operativa y Seguridad en Redes",
+      en: "Integrative project & live demo · Network Operations & Security",
+    },
+    status: { es: "Completado · Presentado en feria", en: "Completed · Presented at academic fair" },
+    description: {
+      es: "Revisión del estado del arte y demostración en vivo en GNS3 donde un agente de IA conectado por Model Context Protocol (MCP) diagnostica fallas en una red operativa (solo lectura), valida correcciones en un gemelo digital y recomienda cambios con aprobación humana. Trabajo en equipo de 2 personas.",
+      en: "State-of-the-art review and live GNS3 demonstration where an AI agent connected via Model Context Protocol (MCP) diagnoses faults in an operational network (read-only), validates fixes in a digital twin, and recommends changes with human approval. 2-person team.",
+    },
+    role: {
+      es: "Coautor: investigación y redacción del paper, arquitectura GNS3, hardening de routers y servidor MCP en Python",
+      en: "Co-author: state-of-the-art research & paper writing, GNS3 lab architecture, router hardening & Python MCP server",
+    },
+    fullDescription: {
+      es: "Proyecto integrador de la cátedra Gestión Operativa y Seguridad en Redes (UTN FRLP), realizado en pareja y presentado en feria académica con póster y demostración en vivo. Analiza la combinación de gemelos digitales de redes con modelos de lenguaje mediante Model Context Protocol (MCP) bajo principios de mínimo privilegio (OWASP LLM Top 10). Para validar el enfoque, implementamos dos entornos aislados en GNS3 con routers MikroTik CHR y enrutamiento OSPFv2 autenticado: EMPRESA (red operativa donde la IA solo posee permisos de lectura vía SSH) y GEMELO (entorno de pruebas con permisos administrativos donde el servidor MCP en Python reproduce fallas, valida correcciones mediante pruebas ICMP y contadores de firewall, y emite recomendaciones sin alterar producción). El artículo completo está en español.",
+      en: "Integrative project for the Network Operations & Security course (UTN FRLP), done as a pair and presented at an academic fair with a poster and live demonstration. Explores combining network digital twins with LLMs through the Model Context Protocol (MCP) under least-privilege security controls (OWASP LLM Top 10). To validate the approach, we built two isolated GNS3 environments running MikroTik CHR routers with authenticated OSPFv2 routing: EMPRESA (production network where the AI has strict read-only SSH access) and GEMELO (sandbox twin where a local Python MCP server reproduces faults, validates firewall fixes via ICMP tests and packet counters, and recommends changes without touching production). The full paper is in Spanish.",
+    },
+    contributions: {
+      es: [
+        "Revisión del estado del arte sobre automatización basada en intenciones (RFC 9315), gemelos digitales de red (IRTF), verificación de LLMs y riesgos de exceso de agencia (OWASP).",
+        "Diseño y despliegue de dos topologías independientes en GNS3 (EMPRESA y GEMELO) con routers MikroTik CHR, enrutamiento OSPFv2 con autenticación HMAC-SHA256 y segmentación de gestión.",
+        "Hardening de routers RouterOS: cuentas con permisos granulares (solo lectura vs. administración), restricción de origen SSH, deshabilitación de servicios innecesarios y filtrado IPv4/IPv6.",
+        "Desarrollo de un servidor MCP local en Python integrado mediante túnel seguro para consultar routers por SSH, ejecutar pruebas en consolas VPCS y validar correcciones de firewall antes de recomendar su aplicación.",
+        "Presentación del póster académico y demostración en vivo del flujo completo de diagnóstico y validación.",
+      ],
+      en: [
+        "State-of-the-art review covering intent-based networking (RFC 9315), network digital twins (IRTF), LLM configuration verification, and excessive agency risks (OWASP).",
+        "Design and deployment of two isolated GNS3 topologies (EMPRESA and GEMELO) running MikroTik CHR routers, HMAC-SHA256 authenticated OSPFv2 routing, and management network segmentation.",
+        "RouterOS hardening: granular role-based accounts (read-only vs. admin), source-restricted SSH access, disabling unused services, and IPv4/IPv6 firewall filtering.",
+        "Development of a local Python MCP server connected via a secure tunnel to query routers over SSH, run diagnostics on VPCS endpoints, and validate firewall fixes prior to human approval.",
+        "Academic poster presentation and live demonstration of the end-to-end fault diagnosis and validation workflow.",
+      ],
+    },
+    featuresTitle: { es: "Arquitectura y controles de seguridad", en: "Architecture & security controls" },
+    features: {
+      es: [
+        { title: "Aislamiento EMPRESA / GEMELO", desc: "Dos proyectos GNS3 independientes con redes de datos separadas y direccionamiento/MAC de gestión diferenciados para ejecución simultánea sin interferencias." },
+        { title: "Seguridad por diseño (Mínimo Privilegio)", desc: "La IA consulta EMPRESA con una cuenta de solo lectura (mcp_ro) y ejecuta cambios únicamente en GEMELO, exigiendo aprobación humana para aplicar cambios en producción." },
+        { title: "Servidor MCP en Python", desc: "Expone herramientas generales sobre SSH y consolas VPCS para que el modelo diagnostique reglas de firewall mediante contadores de paquetes sin soluciones preprogramadas." },
+      ],
+      en: [
+        { title: "EMPRESA / GEMELO isolation", desc: "Two independent GNS3 projects with separated data planes and distinct management IPs/MACs enabling simultaneous execution without interference." },
+        { title: "Security by design (Least Privilege)", desc: "The AI queries EMPRESA using a read-only account (mcp_ro) and executes changes exclusively in GEMELO, requiring human approval before modifying production." },
+        { title: "Python MCP server", desc: "Exposes general-purpose SSH and VPCS console tools so the model diagnoses firewall rules using packet counters without hardcoded fixes." },
+      ],
+    },
+  },
+  {
+    id: "edge-cloud-iiot-anomaly-detection",
+    kind: "research",
+    statusKey: "completed",
+    initial: "A",
+    year: "2026",
+    tags: ["Edge Computing", "IIoT", "Autoencoders", "OPC UA", "MQTT", "Predictive Maintenance"],
+    images: [],
+    githubUrl: "",
+    liveUrl: "",
+    pdfUrl: "/docs/Informe Final - SI40 - Hiriart, Sarria.pdf",
+
+    title: {
+      es: "Arquitectura Edge-Cloud para detección de anomalías en IIoT",
+      en: "Edge-Cloud Architecture for IIoT Anomaly Detection",
+    },
+    type: {
+      es: "Trabajo final · Sistemas en la Industria 4.0",
+      en: "Final project · Industry 4.0 Systems",
+    },
+    status: { es: "Completado", en: "Completed" },
+    description: {
+      es: "Diseño de una arquitectura Edge-Cloud de cuatro capas para mantenimiento predictivo en equipos rotativos mediante analítica de vibraciones. Reduce el tráfico hacia la nube un 99,5% y cumple un presupuesto de latencia de peor caso de 59 ms (< 100 ms). Trabajo en equipo de 2 personas.",
+      en: "Design of a four-layer Edge-Cloud architecture for predictive maintenance on rotating machinery via vibration analytics. Cuts cloud traffic by 99.5% and meets a 59 ms worst-case latency budget (< 100 ms). 2-person team.",
+    },
+    role: {
+      es: "Coautor: investigación y redacción del informe técnico, diseño de arquitectura, cálculo de latencia y dimensionamiento de red",
+      en: "Co-author: state-of-the-art research & technical report writing, architecture design, latency budget & network sizing",
+    },
+    fullDescription: {
+      es: "Trabajo final de la materia Sistemas en la Industria 4.0 (UTN FRLP), realizado en pareja. Propone una arquitectura distribuida de cuatro capas (campo, borde de equipo, borde de planta y nube) alineada con ISA-95/RAMI 4.0 para detectar fallas tempranas en bombas, motores y compresores a partir de acelerómetros triaxiales de 25,6 kHz. El nodo de borde resuelve la detección en dos caminos paralelos: un camino rápido basado en indicadores temporales sobre ventanas de 20 ms que solicita parada controlada al PLC vía OPC UA, y un camino predictivo sobre ventanas de 1 s que combina FFT, zonas ISO 20816-3 y un autoencoder cuantizado para emitir alertas tempranas por MQTT. La nube se reserva para almacenamiento histórico, reentrenamiento y despliegue de modelos firmados. El informe completo está en español.",
+      en: "Final project for the Industry 4.0 Systems course (UTN FRLP), done as a pair. Proposes a four-layer distributed architecture (field, device edge, plant edge, and cloud) aligned with ISA-95/RAMI 4.0 to detect early faults in pumps, motors, and compressors using 25.6 kHz triaxial accelerometers. The edge node splits detection into two parallel paths: a fast path using time-domain indicators over 20 ms windows to request controlled stops from the PLC via OPC UA, and a predictive path over 1 s windows combining FFT, ISO 20816-3 zones, and a quantized autoencoder to publish early alerts via MQTT. The cloud handles historical storage, retraining, and signed model distribution. The full report is in Spanish.",
+    },
+    contributions: {
+      es: [
+        "Diseño de una arquitectura de cuatro capas alineada con ISA-95/RAMI 4.0, separando el lazo crítico en el borde del entrenamiento histórico en la nube.",
+        "Especificación del procesamiento dual en el gateway (Linux PREEMPT_RT): ventanas de 20 ms para eventos abruptos y ventanas de 1 s con FFT y autoencoder cuantizado para degradación progresiva.",
+        "Elaboración del presupuesto de latencia de peor caso (59 ms estimados frente al límite de 100 ms) y dimensionamiento de red: reducción de 13 GB a 65 MB diarios por equipo (99,5% menos tráfico).",
+        "Definición de protocolos industriales (OPC UA, MQTT con QoS diferenciados) y criterios de ciberseguridad bajo IEC 62443 (TLS, modelos firmados y operación autónoma ante caída de internet).",
+      ],
+      en: [
+        "Designing a four-layer architecture aligned with ISA-95/RAMI 4.0, decoupling the time-critical edge loop from historical cloud training.",
+        "Specifying dual-path edge processing (Linux PREEMPT_RT): 20 ms windows for abrupt transients and 1 s windows with FFT and a quantized autoencoder for progressive degradation.",
+        "Building the worst-case latency budget (59 ms estimated vs. 100 ms target) and network sizing: cutting daily traffic from 13 GB to 65 MB per machine (99.5% reduction).",
+        "Defining industrial communication protocols (OPC UA, MQTT with tiered QoS) and IEC 62443 cybersecurity controls (TLS, signed models, and offline resilience with a 72-hour buffer).",
+      ],
+    },
+    featuresTitle: { es: "Aspectos clave del diseño", en: "Key design highlights" },
+    features: {
+      es: [
+        { title: "Procesamiento dual en el borde", desc: "Camino rápido (ventanas de 20 ms, salto de 5 ms) para paradas controladas en el PLC y camino predictivo (ventanas de 1 s, resolución de 1 Hz) con autoencoder e ISO 20816-3." },
+        { title: "Presupuesto de latencia (< 100 ms)", desc: "Descomposición etapa por etapa desde la adquisición hasta el ciclo del PLC, logrando un peor caso estimado de 59 ms con 41 ms de margen." },
+        { title: "Reducción de ancho de banda y resiliencia", desc: "Baja el tráfico de 61 Mbit/s a 0,3 Mbit/s en una planta de 50 equipos y mantiene la detección activa hasta 72 horas sin conexión a internet." },
+      ],
+      en: [
+        { title: "Dual-path edge processing", desc: "Fast path (20 ms windows, 5 ms hop) for controlled PLC stops and predictive path (1 s windows, 1 Hz resolution) combining an autoencoder with ISO 20816-3." },
+        { title: "Latency budget (< 100 ms)", desc: "End-to-end breakdown from data acquisition to PLC scan cycle, achieving a 59 ms worst-case estimate with a 41 ms safety margin." },
+        { title: "Bandwidth reduction & offline resilience", desc: "Cuts sustained plant traffic from 61 Mbit/s to 0.3 Mbit/s across 50 machines while buffering data locally for up to 72 hours during WAN outages." },
+      ],
+    },
+  },
+  {
     id: "db-performance-benchmark",
     kind: "research",
     statusKey: "completed",

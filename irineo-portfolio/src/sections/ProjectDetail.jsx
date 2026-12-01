@@ -21,7 +21,6 @@ export default function ProjectDetail() {
   const { detail, labels } = useContent();
   const [zoomedImage, setZoomedImage] = useState(null);
 
-  // La ruta decide en qué lista buscar.
   const isResearch = pathname.startsWith('/research');
   const found = (isResearch ? researchWorks : projects).find(
     (p) => p.id === projectId
@@ -114,35 +113,56 @@ export default function ProjectDetail() {
                 </p>
               )}
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                {project.images.slice(0, 4).map((img, i) => (
-                  <motion.div
-                    key={img}
-                    {...FADE_IN}
-                    transition={{
-                      ...FADE_IN.transition,
-                      delay: i * 0.1,
-                    }}
+              {project.images.length === 1 ? (
+                <motion.div {...FADE_IN} className="max-w-xl">
+                  <button
+                    type="button"
+                    className="group block w-full cursor-zoom-in"
+                    onClick={() =>
+                      setZoomedImage({
+                        src: project.images[0],
+                        alt: altFor(1),
+                      })
+                    }
                   >
-                    <button
-                      type="button"
-                      className="group block w-full cursor-pointer"
-                      onClick={() =>
-                        setZoomedImage({
-                          src: img,
-                          alt: altFor(i + 1),
-                        })
-                      }
+                    <img
+                      src={project.images[0]}
+                      alt={altFor(1)}
+                      className="w-full max-h-[580px] rounded-2xl border border-border bg-surface object-contain p-2 transition-all duration-300 group-hover:border-accent/40 group-hover:scale-[1.01]"
+                    />
+                  </button>
+                </motion.div>
+              ) : (
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                  {project.images.slice(0, 4).map((img, i) => (
+                    <motion.div
+                      key={img}
+                      {...FADE_IN}
+                      transition={{
+                        ...FADE_IN.transition,
+                        delay: i * 0.1,
+                      }}
                     >
-                      <img
-                        src={img}
-                        alt={altFor(i + 1)}
-                        className="w-full aspect-video rounded-2xl border border-border bg-surface object-cover transition-all duration-300 group-hover:border-accent/40 group-hover:scale-[1.02]"
-                      />
-                    </button>
-                  </motion.div>
-                ))}
-              </div>
+                      <button
+                        type="button"
+                        className="group block w-full cursor-pointer"
+                        onClick={() =>
+                          setZoomedImage({
+                            src: img,
+                            alt: altFor(i + 1),
+                          })
+                        }
+                      >
+                        <img
+                          src={img}
+                          alt={altFor(i + 1)}
+                          className="w-full aspect-video rounded-2xl border border-border bg-surface object-cover transition-all duration-300 group-hover:border-accent/40 group-hover:scale-[1.02]"
+                        />
+                      </button>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
             </motion.section>
           )}
 
@@ -290,42 +310,40 @@ export default function ProjectDetail() {
               </p>
             </div>
 
-            {project.githubUrl && (
-              <div className="pt-6 border-t border-border/50">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full text-center py-3 bg-surface border border-border text-text-primary font-medium rounded-md hover:bg-surface-hover hover:border-accent/40 transition-all duration-300 text-sm"
-                >
-                  {detail.viewCode}
-                </a>
-              </div>
-            )}
+            {(project.githubUrl || project.liveUrl || project.pdfUrl) && (
+              <div className="pt-6 border-t border-border/50 space-y-3">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center py-3 bg-surface border border-border text-text-primary font-medium rounded-md hover:bg-surface-hover hover:border-accent/40 transition-all duration-300 text-sm"
+                  >
+                    {detail.viewCode}
+                  </a>
+                )}
 
-            {project.liveUrl && (
-              <div className="pt-6 border-t border-border/50">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full text-center py-3 bg-surface border border-border text-text-primary font-medium rounded-md hover:bg-surface-hover hover:border-accent/40 transition-all duration-300 text-sm"
-                >
-                  {detail.liveDemo}
-                </a>
-              </div>
-            )}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center py-3 bg-surface border border-border text-text-primary font-medium rounded-md hover:bg-surface-hover hover:border-accent/40 transition-all duration-300 text-sm"
+                  >
+                    {detail.liveDemo}
+                  </a>
+                )}
 
-            {project.pdfUrl && (
-              <div className="pt-6 border-t border-border/50">
-                <a
-                  href={project.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full text-center py-3 bg-surface border border-border text-text-primary font-medium rounded-md hover:bg-surface-hover hover:border-accent/40 transition-all duration-300 text-sm"
-                >
-                  {detail.viewResearch}
-                </a>
+                {project.pdfUrl && (
+                  <a
+                    href={project.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center py-3 bg-surface border border-border text-text-primary font-medium rounded-md hover:bg-surface-hover hover:border-accent/40 transition-all duration-300 text-sm"
+                  >
+                    {detail.viewResearch}
+                  </a>
+                )}
               </div>
             )}
           </div>
@@ -341,9 +359,18 @@ export default function ProjectDetail() {
             role="dialog"
             aria-modal="true"
             aria-label={detail.closeImage}
-            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-8 md:p-16 cursor-zoom-out"
+            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm flex items-center justify-center p-6 md:p-16 cursor-zoom-out"
             onClick={() => setZoomedImage(null)}
           >
+            <button
+              type="button"
+              onClick={() => setZoomedImage(null)}
+              aria-label={detail.closeImage}
+              className="absolute top-6 right-6 w-10 h-10 rounded-full border border-border bg-surface text-text-primary hover:border-accent/50 flex items-center justify-center transition-colors"
+            >
+              ✕
+            </button>
+
             <img
               src={zoomedImage.src}
               alt={zoomedImage.alt}
